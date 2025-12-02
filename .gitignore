@@ -1,0 +1,18 @@
+# TaskJuggler Generated Reports (HTML)
+*.html
+
+# TaskJuggler Generated Data Exports
+*.csv
+*.ics
+*.xml
+
+# TaskJuggler Generated Support Directories
+# These are created by tj3 to style the HTML reports
+css/
+icons/
+scripts/
+
+# OS / Editor clutter (Optional but recommended)
+Thumbs.db
+.DS_Store
+.vscode/
