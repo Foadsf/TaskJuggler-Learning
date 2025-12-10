@@ -249,6 +249,70 @@ This section documents errors encountered due to outdated documentation (TaskJug
   * **Context:** Adding a dependency to a task *after* sub-tasks were defined (common when using macros).
   * **Fix:** Pass the dependency string into the macro as an argument so it is placed *before* the sub-tasks are created.
 
+### 🛑 Error: "User defined attributes IDs must start with a capital letter"
+
+**Context:** Trying to define a custom attribute to track budget:
+
+```taskjuggler
+extend task {
+  reference effort_budget "Budget" # Error
+}
+```
+
+**Solution:** TaskJuggler enforces **Capitalized** IDs for user-defined attributes.
+
+```taskjuggler
+extend task {
+  reference Effort_budget "Budget" # Correct
+}
+```
+
+### 🛑 Error: "Unexpected token '20' found. Expecting :STRING"
+
+**Context:** Trying to assign a value to a `reference` attribute: `Effort_budget 20h`.
+**Solution:** The `reference` type expects an ID of another object (like a resource or task). To store arbitrary strings (like "20h" or "€500"), change the type to `text` and ensure the value is in quotes.
+
+```taskjuggler
+extend task {
+  text Effort_budget "Budget" # Use 'text' for strings
+}
+task example {
+  Effort_budget "20h"         # Must be quoted
+}
+```
+
+### 🛑 Error: "Unexpected token 'purposes' found"
+
+**Context:** Using the `purposes` keyword inside a task definition (found in some older documentation or examples).
+
+```taskjuggler
+task t1 "Setup" {
+  purposes "admin" # Error
+}
+```
+
+**Solution:** This keyword is not valid in TaskJuggler v3.8. Remove it. If you need to tag tasks, use `flags` instead.
+
+### 🛑 Error: "Unexpected token 'columns' found" (inside `export`)
+
+**Context:** Trying to generate a CSV with specific columns using the `export` block:
+
+```taskjuggler
+export "MyData" {
+  formats csv
+  columns name, effort # Error! 'export' does not support 'columns'
+}
+```
+
+**Solution:** The `export` block is designed for full structural dumps (e.g., to MS Project XML or TJP files) and does not allow column customization. To generate a **Custom CSV**, you must use `taskreport` with the `csv` format.
+
+```taskjuggler
+taskreport "MyData" {
+  formats csv
+  columns name, effort # Works perfectly here
+}
+```
+
 -----
 
 ## 5\. Key Syntax Reference
